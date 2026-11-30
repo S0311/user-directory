@@ -11,7 +11,7 @@ A small full-stack directory app: React + TypeScript frontend, .NET 8 Web API, a
 - Swagger UI is available at `/swagger` in Development. API validation errors use Problem Details.
 - Authentication is not enabled. The API and both pages are public; configure OAuth2/OIDC before exposing this sample publicly.
 - `Dockerfile`, `web/Dockerfile`, and `docker-compose.yml` provide a local container setup with persistent database volume.
-- `../UserDirectory.Tests/` contains xUnit integration tests for all `/api/users` CRUD endpoints.
+- `tests/UserDirectory.Tests/` contains xUnit integration tests for all `/api/users` CRUD endpoints and City/State validation.
 - `web/src/test/` contains Vitest and Testing Library tests for the Add and List pages.
 
 ## Run locally
@@ -57,7 +57,7 @@ Stop the services with `Ctrl+C` or `docker compose down`; the volume and databas
 
 Run tests:
 
-1. Backend: `dotnet test ../UserDirectory.Tests/UserDirectory.Tests.csproj`
+1. Backend: `dotnet test tests/UserDirectory.Tests/UserDirectory.Tests.csproj`
 2. Frontend: `cd web`, then `npm test`
 
 ## Technology disclosure
