@@ -1,0 +1,10 @@
+bin/
+obj/
+web/node_modules/
+web/dist/
+web/tsconfig.tsbuildinfo
+*.db
+*.db-shm
+*.db-wal
+.vs/
+.idea/

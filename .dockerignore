@@ -1,0 +1,9 @@
+.git
+.vs
+.idea
+bin
+obj
+data
+web/node_modules
+web/dist
+web/tsconfig.tsbuildinfo

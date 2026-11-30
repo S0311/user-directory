@@ -1,0 +1,51 @@
+@UserDirectory_HostAddress = http://localhost:5246
+@userId = 1
+
+### List users
+GET {{UserDirectory_HostAddress}}/api/users
+Accept: application/json
+
+###
+
+### Get a user
+GET {{UserDirectory_HostAddress}}/api/users/{{userId}}
+Accept: application/json
+
+###
+
+### Create a user
+POST {{UserDirectory_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Alex Morgan",
+  "age": 28,
+  "city": "Seattle",
+  "state": "Washington",
+  "pincode": "98101"
+}
+
+###
+
+### Update a user
+PUT {{UserDirectory_HostAddress}}/api/users/{{userId}}
+Content-Type: application/json
+
+{
+  "name": "Alex Morgan",
+  "age": 29,
+  "city": "Portland",
+  "state": "Oregon",
+  "pincode": "97201"
+}
+
+###
+
+### Delete a user
+DELETE {{UserDirectory_HostAddress}}/api/users/{{userId}}
+
+###
+
+### Missing user returns 404
+GET {{UserDirectory_HostAddress}}/api/users/999999
+Accept: application/json
