@@ -5,7 +5,7 @@ A small full-stack directory app: React + TypeScript frontend, .NET 8 Web API, a
 ## Structure and development
 
 - `web/` — Vite/React single-page app with **List** and **Add** pages, client-side validation, loading/error/empty states, and a success toast.
-- `Controllers/`, `Models/`, `Services/`, `Data/` — CRUD API, validated request/response records, service layer, and EF Core SQLite context.
+- `Controllers/`, `Models/`, `Services/`, `Data/` — CRUD API controllers with generic action results, validated request/response records, service layer, and EF Core SQLite context.
 - SQLite is created automatically at `data/app.db`; set `Database__Path` (or `Database:Path` in `appsettings.json`) to change its location.
 - Swagger UI is available at `/swagger` in Development. API validation errors use Problem Details.
 - Authentication is not enabled. The API and both pages are public; configure OAuth2/OIDC before exposing this sample publicly.
@@ -21,4 +21,4 @@ Or, with Docker installed, run `docker compose up --build` and open `http://loca
 
 ## Technology disclosure
 
-React, TypeScript, Vite, React Router, ASP.NET Core 8, EF Core SQLite, Swashbuckle, and Docker Compose. AI coding assistance was used to scaffold and implement this assignment. No external authentication provider is configured.
+React, TypeScript, Vite, React Router, React Hook Form, ASP.NET Core 8, EF Core SQLite, Swashbuckle, and Docker Compose. AI coding assistance was used to scaffold and implement this assignment. No external authentication provider is configured.

@@ -5,7 +5,6 @@ using UserDirectory.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
     var xmlFile = $"{typeof(Program).Assembly.GetName().Name}.xml";
