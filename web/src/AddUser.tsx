@@ -115,6 +115,7 @@ function AddUser() {
                 {...register("city", {
                   setValueAs: (value: string) => value.trim(),
                   required: "City is required.",
+                  validate: (value) => !/\p{Nd}/u.test(value) || "City must not contain numbers.",
                 })}
               />
               {errors.city && <span className="field-error" id="city-error">{errors.city.message}</span>}
@@ -129,6 +130,7 @@ function AddUser() {
                 {...register("state", {
                   setValueAs: (value: string) => value.trim(),
                   required: "State is required.",
+                  validate: (value) => !/\p{Nd}/u.test(value) || "State must not contain numbers.",
                 })}
               />
               {errors.state && <span className="field-error" id="state-error">{errors.state.message}</span>}

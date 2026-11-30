@@ -84,10 +84,10 @@ td strong { font-weight: 600; }
 .field-error { color: #bc4642; font-size: 11px; }
 .form-api-error { margin: 0 0 18px; padding: 11px 13px; border: 1px solid #f3cfca; border-radius: 6px; background: #fff5f3; color: #a43e3a; font-size: 12px; }
 .form-actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 17px; border-top: 1px solid #edf0f4; }
-.toast { position: fixed; right: 26px; bottom: 24px; z-index: 5; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 13px; border: 1px solid #d8eadc; border-radius: 9px; background: white; box-shadow: 0 8px 30px #17233c1a; color: #345b3e; font-size: 13px; font-weight: 600; animation: toast-in .2s ease-out; }
-.toast-check { display: grid; width: 23px; height: 23px; place-items: center; border-radius: 50%; background: #e6f4e9; color: #368047; }
-.toast-close { margin-left: 12px; padding: 3px 5px; border: 0; background: transparent; color: #7e8b81; font-size: 19px; cursor: pointer; }
-@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.toast { position: fixed; top: 44%; left: 50%; z-index: 5; display: flex; width: max-content; max-width: min(420px, calc(100vw - 32px)); align-items: center; gap: 10px; min-height: 56px; padding: 12px 18px; border: 1px solid #13813b; border-radius: 10px; background: #168a43; box-shadow: 0 10px 32px #102e1d40; color: #fff; font-size: 14px; font-weight: 700; transform: translate(-50%, -50%); animation: toast-in .2s ease-out; }
+.toast-check { display: grid; flex: 0 0 23px; width: 23px; height: 23px; place-items: center; border-radius: 50%; background: #fff; color: #168a43; }
+.toast-close { margin-left: 8px; padding: 3px 5px; border: 0; background: transparent; color: #fff; font-size: 19px; cursor: pointer; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); } to { opacity: 1; transform: translate(-50%, -50%); } }
 
 @media (max-width: 640px) {
   .topbar { height: 62px; padding: 0 17px; }
@@ -102,5 +102,5 @@ td strong { font-weight: 600; }
   .form-card { padding: 20px 17px 17px; }
   .form-grid { grid-template-columns: 1fr; gap: 16px; }
   th, td { padding-right: 13px; padding-left: 13px; }
-  .toast { right: 16px; bottom: 16px; left: 16px; }
+  .toast { width: calc(100% - 32px); }
 }

@@ -14,11 +14,11 @@ public sealed record CreateUserRequest
     public required int Age { get; init; }
 
     /// <summary>The user's city.</summary>
-    [Required, RegularExpression(@".*\S.*")]
+    [Required, RegularExpression(@"^[^\d]*[^\d\s][^\d]*$", ErrorMessage = "City must not contain numbers.")]
     public required string City { get; init; }
 
     /// <summary>The user's state.</summary>
-    [Required, RegularExpression(@".*\S.*")]
+    [Required, RegularExpression(@"^[^\d]*[^\d\s][^\d]*$", ErrorMessage = "State must not contain numbers.")]
     public required string State { get; init; }
 
     /// <summary>The user's postal code (4-10 characters).</summary>
@@ -38,11 +38,11 @@ public sealed record UpdateUserRequest
     public required int Age { get; init; }
 
     /// <summary>The user's city.</summary>
-    [Required, RegularExpression(@".*\S.*")]
+    [Required, RegularExpression(@"^[^\d]*[^\d\s][^\d]*$", ErrorMessage = "City must not contain numbers.")]
     public required string City { get; init; }
 
     /// <summary>The user's state.</summary>
-    [Required, RegularExpression(@".*\S.*")]
+    [Required, RegularExpression(@"^[^\d]*[^\d\s][^\d]*$", ErrorMessage = "State must not contain numbers.")]
     public required string State { get; init; }
 
     /// <summary>The user's postal code (4-10 characters).</summary>
