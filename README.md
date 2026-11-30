@@ -7,7 +7,7 @@ A small full-stack directory app: React + TypeScript frontend, .NET 8 Web API, a
 - `web/` — Vite/React single-page app with **List** and **Add** pages, client-side validation, loading/error/empty states, and a success toast.
 - `Controllers/`, `Models/`, `Services/`, `Data/` — CRUD API controllers with generic action results, validated request/response records, service layer, and EF Core SQLite context.
 - City and State are required text fields and reject numeric digits; this is validated in both the React form and the API.
-- SQLite is created automatically at `data/app.db`; set `Database__Path` (or `Database:Path` in `appsettings.json`) to change its location.
+- SQLite is created automatically at `data/app.db` under the project root when the API starts; set `Database__Path` (or `Database:Path` in `appsettings.json`) to change its location. The database is runtime data, ignored by Git, and is not included in the repository.
 - Swagger UI is available at `/swagger` in Development. API validation errors use Problem Details.
 - Authentication is not enabled. The API and both pages are public; configure OAuth2/OIDC before exposing this sample publicly.
 - `Dockerfile`, `web/Dockerfile`, and `docker-compose.yml` provide a local container setup with persistent database volume.
@@ -52,6 +52,7 @@ Open the frontend at `http://localhost:8080`; API Swagger is at `http://localhos
 - `web/Dockerfile` installs the locked npm dependencies and builds the React app with Node 22, then serves the static build with Nginx.
 - Nginx serves the frontend on port `80` and forwards `/api` requests to the Compose `api` service on port `8080`. Compose exposes the frontend as `8080` and the API as `8081` on the host.
 - Compose sets the database path to `/data/app.db` and mounts the named `user-data` volume at `/data`, so SQLite data survives container restarts.
+- `/data/app.db` is the path inside the API container. Docker stores it in the `user-data` volume, not in the project folder or GitHub repository.
 
 Stop the services with `Ctrl+C` or `docker compose down`; the volume and database remain.
 
